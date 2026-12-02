@@ -15,9 +15,9 @@ app.use(express.json());
 // (passo 3: rotas entram aqui)
 app.get("/aluno", (req, res) => {
   res.status(200).json({
-    nome: "Seu nome aqui",
+    nome: "Warlley Kaio dos Santos Firmino",
     curso: "Análise e Desenvolvimento de Sistemas",
-    matricula: "2026____",
+    matricula: "2026.2",
   });
 });
 
