@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { CampoTexto } from "../components/CampoTexto";
 import { validarEmail, validarSenha } from "../utils/validacoes";
-// antes: import { loginMock as login } from "../services/mock";
+// antes
+// import { loginMock as login } from "../services/mock";
+// depois
 import { login } from "../services/api";
 
 type Erros = { email?: string; senha?: string };
@@ -58,8 +60,10 @@ export default function Login() {
     setEnviando(true);
     setErroGeral("");
     try {
+      // após login bem-sucedido
       const { token } = await login(email, senha);
       localStorage.setItem("token", token);
+      // depois do login dar certo:
       navigate("/usuarios");
     } catch (err) {
       setErroGeral((err as Error).message);
@@ -81,6 +85,7 @@ export default function Login() {
           <CampoTexto label="E-mail" name="email" value={email}
             onChange={handleEmail} onBlur={() => marcar("email")}
             erro={tocado.email ? erros.email : ""} />
+          {/* TODO: campo de senha com type="password" */}
           <CampoTexto label="Senha" name="senha" type="password"
             value={senha} onChange={handleSenha}
             onBlur={() => marcar("senha")}

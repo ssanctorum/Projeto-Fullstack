@@ -3,9 +3,9 @@ import jwt from "jsonwebtoken";
 import repo from "../repositories/usuario.repository.js";
 
 export async function login(req, res) {
-  const { email, senha } = req.body;
+  const { email, senha } = req.body ?? {};
     // 1. faltou email ou senha? → 400
-  if (!email || !senha) {
+  if (typeof email !== "string" || typeof senha !== "string" || !email || !senha) {
     return res.status(400).json({ erro: "Campos obrigatórios" });
   }
   // 2. busque o usuário pelo email

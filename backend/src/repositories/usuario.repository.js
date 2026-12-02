@@ -2,6 +2,7 @@ import pool from "../database/connection.js";
 import Usuario from "../models/usuario.model.js";
 
 export default {
+  // TODO: listar, buscarPorId, atualizar, remover
   async listar() {
     const [rows] = await pool.execute("SELECT * FROM usuarios");
     return rows.map(Usuario.fromRow);

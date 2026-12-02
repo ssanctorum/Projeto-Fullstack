@@ -42,6 +42,7 @@ export default function Usuarios() {
       <p className="marca">Portal UniAcesso</p>
       <h1>Usuários</h1>
       <button onClick={sair}>Sair</button>
+      {/* TODO: lista com usuarios.map(...) */}
       <ul>
         {usuarios.map((u) => (
           <li key={u.id}>{u.nome} ({u.email})</li>

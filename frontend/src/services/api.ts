@@ -2,7 +2,6 @@ import type { NovoUsuario, Usuario } from "../types";
 
 const API = import.meta.env.VITE_API_URL;
 
-// fetch só rejeita em erro de rede: aqui viram uma mensagem amigável
 async function chamar(url: string, init: RequestInit) {
   try {
     return await fetch(url, init);

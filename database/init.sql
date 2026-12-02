@@ -1,7 +1,9 @@
+-- database/init.sql
 CREATE DATABASE IF NOT EXISTS fullstack_db;
 USE fullstack_db;
 
 CREATE TABLE IF NOT EXISTS usuarios (
+  -- cole aqui as colunas do slide de DDL
   id INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(120) NOT NULL,
   email VARCHAR(160) NOT NULL UNIQUE,

@@ -30,6 +30,12 @@ app.get("/aluno/:matricula", (req, res) => {
 app.use("/usuarios", usuarioRoutes);
 app.use("/auth", authRoutes);
 
+app.use((err, req, res, next) => {
+  console.error(err);
+  const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+  res.status(status).json({ erro: status === 500 ? "Erro interno" : "Requisição inválida" });
+});
+
 await pool.query("SELECT 1");
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);

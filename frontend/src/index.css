@@ -42,7 +42,6 @@ a:hover { color: #fff; }
   font-size: 0.8rem;
 }
 
-/* Login: painel lateral + formulário */
 main:has(> aside) {
   max-width: 880px;
   display: grid;

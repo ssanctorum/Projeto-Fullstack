@@ -9,7 +9,9 @@ import {
   validarNome,
   validarSenhaForte,
 } from "../utils/validacoes";
-// antes: import { cadastrarMock as cadastrar } from "../services/mock";
+// antes
+// import { cadastrarMock as cadastrar } from "../services/mock";
+// depois
 import { cadastrar } from "../services/api";
 
 type Campo = "nome" | "email" | "senha" | "cpf";
