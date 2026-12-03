@@ -17,7 +17,7 @@ app.get("/aluno", (req, res) => {
   res.status(200).json({
     nome: "Warlley Kaio dos Santos Firmino",
     curso: "Análise e Desenvolvimento de Sistemas",
-    matricula: "2026.2",
+    matricula: "2525050059",
   });
 });
 
