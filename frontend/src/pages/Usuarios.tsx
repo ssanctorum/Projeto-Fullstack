@@ -15,7 +15,9 @@ export default function Usuarios() {
     listarUsuarios(controle.signal)
       .then(setUsuarios)
       .catch((e) => {
-        if (e.name !== "AbortError") setErro(e.message);
+        if (e.name === "AbortError") return;
+        if (e.message.startsWith("Sessão expirada")) sair();
+        else setErro(e.message);
       })
       .finally(() => setCarregando(false));
 
