@@ -15,7 +15,7 @@ function cpfValido(cpf) {
 }
 
 const regras = {
-  nome: [(v) => v.length <= 120 && NOME.test(v.trim()), "Informe nome e sobrenome (até 120 caracteres)"],
+    nome: [(v) => v.length <= 120 && v.trim().split(/\s+/).length >= 2, "Informe nome e sobrenome (até 120 caracteres)"],
   email: [(v) => v.length <= 160 && EMAIL.test(v), "E-mail inválido"],
   senha: [(v) => v.length >= 8 && /[A-Z]/.test(v) && /\d/.test(v), "Use 8+ caracteres, 1 maiúscula e 1 número"],
   cpf: [cpfValido, "CPF inválido"],
